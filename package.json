@@ -21,7 +21,7 @@
     "test:e2e": "node dist/scripts/e2e-runner.js",
     "lint": "eslint src/**/*.ts",
     "format": "prettier --write src/**/*.ts",
-    "prepublishOnly": "npm ci && npm run build"
+    "prepublishOnly": "npm ci --include=dev && npm run build"
   },
   "keywords": [
     "mcp",
