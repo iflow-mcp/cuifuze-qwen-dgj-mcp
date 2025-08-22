@@ -104,6 +104,39 @@ class MCPManagerServer {
 // CLI entry: if arguments include `apply`, run config merge instead of starting server
 async function runCliOrServer() {
   const argv = process.argv.slice(2);
+
+  const printHelp = () => {
+    const lines = [
+      'Qwen MCP Manager',
+      '',
+      'Usage:',
+      '  qwen-mcp-manager                  Start MCP server (stdio)',
+      '  qwen-mcp-manager apply --file <path-to-json>',
+      '                                   Merge mcpServers into ~/.qwen/settings.json',
+      '  qwen-mcp-manager --help           Show this help',
+      '',
+      'Examples:',
+      '  npx -y qwen-mcp-manager',
+      '  npx -y qwen-mcp-manager apply --file ./mcp1.json',
+      '',
+      'JSON format example:',
+      '  {',
+      '    "mcpServers": {',
+      '      "playwright": {',
+      '        "command": "npx",',
+      '        "args": ["@playwright/mcp@latest"]',
+      '      }',
+      '    }',
+      '  }'
+    ];
+    console.log(lines.join('\n'));
+  };
+
+  if (argv[0] === '-h' || argv[0] === '--help' || argv[0] === 'help') {
+    printHelp();
+    process.exit(0);
+  }
+
   if (argv[0] === 'apply') {
     const fileIdx = argv.findIndex(a => a === '--file');
     if (fileIdx === -1 || !argv[fileIdx + 1]) {
@@ -129,9 +162,17 @@ async function runCliOrServer() {
     }
     return;
   }
-  // Default: start MCP server via stdio
-  const server = new MCPManagerServer();
-  await server.start();
+
+  if (argv.length === 0) {
+    // Default: start MCP server via stdio
+    const server = new MCPManagerServer();
+    await server.start();
+    return;
+  }
+
+  // Unknown subcommand → help
+  printHelp();
+  process.exit(2);
 }
 
 // 启动
