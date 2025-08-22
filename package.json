@@ -13,7 +13,7 @@
   ],
   "scripts": {
     "build": "tsc",
-    "postbuild": "copyfiles -u 1 src/config/schema.json dist/config && copyfiles -u 2 src/tools/schemas/*.json dist/tools/schemas",
+    "postbuild": "node scripts/copy-assets.js",
     "dev": "tsx watch src/index.ts",
     "test": "jest",
     "test:watch": "jest --watch",
