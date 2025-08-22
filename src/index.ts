@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { ListToolsRequestSchema, CallToolRequestSchema } from '@modelcontextprotocol/sdk/types.js';
@@ -100,10 +101,45 @@ class MCPManagerServer {
   }
 }
 
-// 启动服务器
-if (require.main === module) {
+// CLI entry: if arguments include `apply`, run config merge instead of starting server
+async function runCliOrServer() {
+  const argv = process.argv.slice(2);
+  if (argv[0] === 'apply') {
+    const fileIdx = argv.findIndex(a => a === '--file');
+    if (fileIdx === -1 || !argv[fileIdx + 1]) {
+      console.error('Usage: qwen-mcp-manager apply --file <path-to-json>');
+      process.exit(2);
+    }
+    const filePath = argv[fileIdx + 1];
+    try {
+      const fs = await import('fs/promises');
+      const raw = await fs.readFile(filePath, 'utf-8');
+      const json = JSON.parse(raw);
+      const manager = new ConfigManager();
+      const current = await manager.readQwenConfig();
+      const servers = json?.mcpServers || {};
+      for (const [name, cfg] of Object.entries(servers)) {
+        await manager.mergeMcpServer(name, cfg as any);
+      }
+      console.log(`Applied ${Object.keys(servers).length} server(s) from ${filePath}`);
+      process.exit(0);
+    } catch (err: any) {
+      console.error('Failed to apply config:', err?.message || err);
+      process.exit(1);
+    }
+    return;
+  }
+  // Default: start MCP server via stdio
   const server = new MCPManagerServer();
-  server.start().catch(console.error);
+  await server.start();
+}
+
+// 启动
+if (require.main === module) {
+  runCliOrServer().catch(err => {
+    console.error(err);
+    process.exit(1);
+  });
 }
 
 export { MCPManagerServer };

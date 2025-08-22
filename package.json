@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "MCP Server for managing other MCP servers in qwen-code",
   "main": "dist/index.js",
+  "bin": {
+    "qwen-mcp-manager": "dist/index.js"
+  },
+  "files": [
+    "dist/**",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc",
     "postbuild": "copyfiles -u 1 src/config/schema.json dist/config && copyfiles -u 2 src/tools/schemas/*.json dist/tools/schemas",
@@ -12,7 +20,8 @@
     "test:coverage": "jest --coverage",
     "test:e2e": "node dist/scripts/e2e-runner.js",
     "lint": "eslint src/**/*.ts",
-    "format": "prettier --write src/**/*.ts"
+    "format": "prettier --write src/**/*.ts",
+    "prepublishOnly": "npm ci && npm run build"
   },
   "keywords": [
     "mcp",
@@ -21,6 +30,9 @@
   ],
   "author": "Your Name",
   "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
   "directories": {
     "doc": "docs",
     "example": "examples",
