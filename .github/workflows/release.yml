@@ -1,0 +1,50 @@
+# .github/workflows/release.yml
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Create Release Archive
+        run: |
+          mkdir -p release/qwen-mcp-manager
+          cp -r dist/ release/qwen-mcp-manager/
+          cp -r scripts/ release/qwen-mcp-manager/
+          cp -r docs/ release/qwen-mcp-manager/
+          cp README.md LICENSE CHANGELOG.md package.json release/qwen-mcp-manager/
+          cd release
+          tar -czf qwen-mcp-manager-linux-x64.tar.gz qwen-mcp-manager
+          zip -r qwen-mcp-manager-windows-x64.zip qwen-mcp-manager
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            release/qwen-mcp-manager-linux-x64.tar.gz
+            release/qwen-mcp-manager-windows-x64.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

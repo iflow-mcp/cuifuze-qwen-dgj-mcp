@@ -1,0 +1,54 @@
+{
+  "name": "qwen-mcp-manager",
+  "version": "0.1.0",
+  "description": "MCP Server for managing other MCP servers in qwen-code",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "postbuild": "copyfiles -u 1 src/config/schema.json dist/config && copyfiles -u 2 src/tools/schemas/*.json dist/tools/schemas",
+    "dev": "tsx watch src/index.ts",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:e2e": "node dist/scripts/e2e-runner.js",
+    "lint": "eslint src/**/*.ts",
+    "format": "prettier --write src/**/*.ts"
+  },
+  "keywords": [
+    "mcp",
+    "qwen-code",
+    "package-manager"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "directories": {
+    "doc": "docs",
+    "example": "examples",
+    "test": "tests"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.3",
+    "@types/node": "^24.3.0",
+    "ajv": "^8.17.1",
+    "axios": "^1.11.0",
+    "fs-extra": "^11.3.1",
+    "path-exists": "^5.0.0",
+    "semver": "^7.7.2",
+    "utility-types": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/jest": "^30.0.0",
+    "@types/semver": "^7.7.0",
+    "@typescript-eslint/eslint-plugin": "^8.40.0",
+    "@typescript-eslint/parser": "^8.40.0",
+    "eslint": "^9.33.0",
+    "jest": "^30.0.5",
+    "prettier": "^3.6.2",
+    "ts-jest": "^29.2.5",
+    "tsx": "^4.20.4",
+    "typescript": "^5.9.2",
+    "copyfiles": "^2.4.1"
+  }
+}

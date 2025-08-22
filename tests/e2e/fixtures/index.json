@@ -1,0 +1,48 @@
+[
+  {
+    "name": "mcp-hello-world",
+    "version": "1.0.0",
+    "description": "A simple hello world MCP server",
+    "author": "qwen-mcp",
+    "mcp": {
+      "command": "node",
+      "args": ["./server.js"],
+      "env": {
+        "PORT": "3000"
+      }
+    }
+  },
+  {
+    "name": "mcp-echo-server",
+    "version": "2.1.0",
+    "description": "An echo server that repeats back what you send",
+    "author": "qwen-mcp",
+    "mcp": {
+      "command": "python",
+      "args": ["./echo_server.py"],
+      "env": {
+        "DEBUG": "true"
+      }
+    }
+  },
+  {
+    "name": "mcp-failing-install",
+    "version": "1.0.0",
+    "description": "An MCP server that always fails during installation",
+    "author": "qwen-mcp",
+    "mcp": {
+      "command": "node",
+      "args": ["./failing_install.js"]
+    }
+  },
+  {
+    "name": "mcp-failing-postinstall",
+    "version": "1.0.0",
+    "description": "An MCP server that always fails during post-install",
+    "author": "qwen-mcp",
+    "mcp": {
+      "command": "node",
+      "args": ["./failing_postinstall.js"]
+    }
+  }
+]

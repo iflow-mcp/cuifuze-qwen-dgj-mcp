@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "query": {
+      "type": "string",
+      "description": "搜索关键词"
+    },
+    "limit": {
+      "type": "number",
+      "description": "返回结果数量限制"
+    },
+    "source": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "指定数据源"
+    }
+  },
+  "required": ["query"]
+}

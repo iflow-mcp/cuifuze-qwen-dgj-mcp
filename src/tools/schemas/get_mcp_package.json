@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "MCP 包名称"
+    },
+    "version": {
+      "type": "string",
+      "description": "MCP 包版本"
+    }
+  },
+  "required": ["name"]
+}
