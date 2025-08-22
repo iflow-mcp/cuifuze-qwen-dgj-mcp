@@ -39,18 +39,28 @@ JSON example:
 
 ## Configure in Qwen Code
 
-Add a server entry pointing to this executable:
+Use npx (recommended):
 
 ```json
 {
-  "qwenCode.mcp.servers": [
-    {
-      "name": "qwen-mcp-manager",
-      "transport": "stdio",
-      "command": "qwen-mcp-manager",
-      "cwd": "D:/path/to/qwen-mcp-manager"
+  "mcpServers": {
+    "dgj": {
+      "command": "npx",
+      "args": ["-y", "qwen-mcp-manager"]
     }
-  ]
+  }
+}
+```
+
+Or install globally and use the binary:
+
+```json
+{
+  "mcpServers": {
+    "dgj": {
+      "command": "qwen-mcp-manager"
+    }
+  }
 }
 ```
 
